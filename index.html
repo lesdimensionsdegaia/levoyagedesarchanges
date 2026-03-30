@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Voyage des Archanges | Eddy Boussetta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --space-bg: #030811;
+            --star-glow: #e0f7fa;
+            --neon-blue: #00e5ff;
+            --neon-gold: #ffab00;
+            --glass-bg: rgba(10, 20, 40, 0.65);
+            --glass-border: rgba(0, 229, 255, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--space-bg);
+            color: #d1e8e2;
+            overflow-x: hidden;
+            /* Fond étoilé Spatial */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.08), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(255, 171, 0, 0.05), transparent 30%),
+                url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: screen;
+        }
+
+        h1, h2, h3, .cyber-font { font-family: 'Orbitron', sans-serif; }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(3, 8, 17, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            color: var(--star-glow);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* --- Conteneur Principal --- */
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 80px;
+            padding: 0 20px;
+        }
+
+        .section { display: none; animation: hologramFade 0.8s ease forwards; }
+        .section.active { display: block; }
+
+        @keyframes hologramFade { 
+            0% { opacity: 0; transform: translateY(20px); } 
+            100% { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* --- Glassmorphism --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centre le contenu des panneaux */
+        }
+
+        .title {
+            color: var(--neon-blue);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            width: 100%;
+        }
+
+        p { 
+            font-size: 1.1rem; 
+            line-height: 1.8; 
+            margin-bottom: 20px; 
+            text-align: center; /* Tout le texte est maintenant centré */
+            max-width: 900px;
+        }
+
+        /* --- Grille des Chapitres --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 171, 0, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            text-align: center; /* Centre le texte dans les cartes */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-gold);
+            box-shadow: 0 10px 25px rgba(255, 171, 0, 0.2);
+        }
+
+        .card h3 { color: var(--neon-gold); margin-bottom: 15px; font-size: 1.3rem; }
+        .card .planet-tag { font-size: 0.85rem; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+        /* --- Boutons --- */
+        .btn-cyber {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s;
+            display: block;
+            margin: 20px auto;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-blue);
+            color: var(--space-bg);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .btn-option {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: white;
+            padding: 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center; /* Centre les options de l'oracle */
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn-option:hover {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: var(--neon-blue);
+            transform: scale(1.02);
+        }
+
+        .progress-container { width: 100%; height: 4px; background: rgba(255,255,255,0.1); margin: 30px 0; border-radius: 2px; }
+        .progress-bar { height: 100%; background: var(--neon-gold); width: 0%; transition: width 0.4s ease; box-shadow: 0 0 15px var(--neon-gold); }
+
+        /* --- Audio Console Très Visible --- */
+        .audio-controls {
+            position: fixed; bottom: 20px; right: 20px;
+            background: rgba(0, 229, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--neon-blue);
+            padding: 15px 25px; border-radius: 50px;
+            display: flex; align-items: center; gap: 15px; z-index: 1000; cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+            animation: pulse-audio 1.5s infinite alternate;
+        }
+        .audio-controls i { color: #fff; font-size: 1.5rem; text-shadow: 0 0 10px var(--neon-blue); }
+        .audio-controls span { font-family: 'Orbitron', sans-serif; color: white; font-size: 1rem; font-weight: bold;}
+
+        .audio-controls.playing {
+            background: rgba(0,0,0,0.8);
+            border-color: var(--neon-gold);
+            box-shadow: 0 0 15px rgba(255, 171, 0, 0.3);
+            animation: none;
+        }
+        .audio-controls.playing i { color: var(--neon-gold); text-shadow: none; }
+
+        @keyframes pulse-audio { 0% { transform: scale(1); background: rgba(0, 229, 255, 0.2); } 100% { transform: scale(1.1); background: rgba(0, 229, 255, 0.5); } }
+
+        /* --- Résultat Oracle --- */
+        .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; width: 100%; }
+        .result-box { background: rgba(0,0,0,0.4); border-top: 4px solid var(--neon-gold); padding: 20px; border-radius: 10px; text-align: center; }
+        .result-box h4 { color: var(--neon-gold); font-family: 'Orbitron', sans-serif; margin-bottom: 15px; }
+
+        @media (max-width: 768px) {
+            .result-grid { grid-template-columns: 1fr; }
+            .title { font-size: 1.8rem; }
+            nav a { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_b2023fa9db.mp3?filename=deep-meditation-113063.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-controls" id="audioBtn" onclick="toggleAudio()">
+        <i class="fas fa-play" id="playIcon"></i>
+        <span id="audioText">CLIQUEZ POUR ACTIVER LA CONNEXION (MUSIQUE & VOIX)</span>
+    </div>
+
+    <nav>
+        <a onclick="showSection('accueil', this)" class="active">Accueil</a>
+        <a onclick="showSection('auteur', this)">Qui suis-je ?</a>
+        <a onclick="showSection('livre', this)">Les Planètes</a>
+        <a onclick="showSection('reflexions', this)">Révélations & Réflexions</a>
+        <a onclick="showSection('connexion', this)">Connexion</a>
+        <a onclick="showSection('oracle', this)" style="color: var(--neon-gold);">L'Oracle</a>
+    </nav>
+
+    <div class="container">
+
+        <div id="accueil" class="section active">
+            <div class="glass-panel">
+                <h1 class="title" style="font-size: 3.5rem;">Le Voyage des Archanges</h1>
+                <p style="color: var(--neon-gold); font-family: 'Orbitron', sans-serif; font-size: 1.3rem;">Par les dimensions de Gaïa</p>
+                <p>
+                    Bienvenue dans ce voyage inter-initiatique. La lecture de ces pages vous fera décoller depuis l'aéroport de votre cœur pour découvrir votre réalité intérieure. Explorez les mondes invisibles et découvrez l'Archange qui résonne avec votre âme.
+                </p>
+                <button class="btn-cyber" onclick="document.querySelector('nav a:last-child').click();">Initier le voyage</button>
+            </div>
+        </div>
+
+        <div id="auteur" class="section">
+            <div class="glass-panel">
+                <h2 class="title">Eddy Boussetta</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%;">
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" alt="Espace" style="width: 100%; max-width: 600px; border-radius: 10px; border: 1px solid var(--neon-blue);">
+                    <div>
+                        <p>Je suis heureux de vous présenter mon univers, fruit de sept années très intenses passées en contact étroit avec des présences qui ont profondément marqué ma vie.</p>
+                        <p>Je suis tout simplement imprégné par l'énergie de l'Archange Michaël qui m'a justement guidé pour créer ce livre. J'ai longuement réfléchi, conscient de la responsabilité que cela implique de mettre en lumière le monde angélique dans une période si instable.</p>
+                        <p>Au-delà des dogmes religieux, des courants philosophiques et des prétendues vérités absolues, les Archanges sont en chacun de nous. Ils sont les déclencheurs de notre beauté intérieure et les enrichisseurs de nos aventures extérieures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="livre" class="section">
+            <div class="glass-panel">
+                <h2 class="title">Destinations Célestes</h2>
+                <p>Découvrez un aperçu des planètes explorées dans le livre, de véritables sanctuaires pour l'âme.</p>
+                
+                <div class="grid-cards">
+                    <div class="card"><span class="planet-tag"><i class="fas fa-globe"></i> Planète Angelus</span><h3>Saint Raphaël</h3><p>Une sphère verdoyante où les âmes se régénèrent pour retrouver leur pureté cristalline.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-globe"></i> Planète Elipsa</span><h3>Saint Gabriel</h3><p>Le messager de Dieu. Ses ambassadeurs sur terre font vibrer les esprits par l'art.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-music"></i> Planète Bleue</span><h3>Sandalphon</h3><p>Le maître du chant céleste, où la musique crée un équilibre divin et exauce les vœux.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-infinity"></i> Planète Ora</span><h3>Jophiel</h3><p>Jophiel active la beauté intérieure et ouvre à la pureté divine à la vitesse de la pensée.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-clone"></i> Planète Mirroring</span><h3>Chamuel</h3><p>Une planète blanche dépourvue de codes physiques, reflétant la grâce sans filtres.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-meteor"></i> Planète Enigma</span><h3>Uriel</h3><p>La planète rouge du pardon. Uriel garde les lois des annales akashiques et transmute la douleur.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-cube"></i> Planète Amoria</span><h3>Métatron</h3><p>L'architecte de l'univers, gardien de la création divine et de la géométrie sacrée.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-sun"></i> Planète Lumina</span><h3>Saint Michel</h3><p>La planète principale où l'on teste la sagesse des âmes sur la balance de la justice divine.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-island-tropical"></i> Planète Esterel</span><h3>Jérémiel</h3><p>Une île intersidérale représentant la miséricorde de Dieu, accessible par la vacuité et l'équanimité.</p></div>
+                    <div class="card"><span class="planet-tag"><i class="fas fa-key"></i> Le Gardien</span><h3>Raziel</h3><p>L'archange des secrets. Il révèle que l'amour inconditionnel et le libre arbitre sont la clé absolue.</p></div>
+                </div>
+                
+                <a href="https://www.coollibri.com/bibliotheque-en-ligne/eddy-boussetta/le-voyage-des-archanges_732159" target="_blank" class="btn-cyber">Acquérir le livre complet</a>
+            </div>
+        </div>
+
+        <div id="reflexions" class="section">
+            <div class="glass-panel">
+                <h2 class="title">Révélations & Réflexions</h2>
+                <p>Plongez dans les autres thématiques du livre : enseignements divins, histoire mystique et poésie de l'âme.</p>
+                
+                <div class="grid-cards">
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-fire"></i> Histoire Mystique</span>
+                        <h3>Lucifer et la Rédemption</h3>
+                        <p>La guerre des Anges au-dessus de Paris. Lucifer, l'ange déchu face à la planète miroir, pleure son remord. L'histoire ultime du pardon de Dieu et de Saint Michel tendant la flamme divine.</p>
+                    </div>
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-book-reader"></i> Spiritualité & Religions</span>
+                        <h3>Les Archanges & L'Incarnation</h3>
+                        <p>Les Archanges peuvent-ils s'incarner ? Découvrez leur rôle à travers l'histoire des Esséniens, de la Kabbale, du Soufisme et du Christianisme mystique.</p>
+                    </div>
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-seedling"></i> Enseignement</span>
+                        <h3>Le Plus Petit est le Plus Grand</h3>
+                        <p>L'histoire du pauvre "Riche de Cœur". Frappé par l'épée de vérité de Saint Michel, il prouve que les actions humbles résonnent plus fort que les mots et changent le monde.</p>
+                    </div>
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-dna"></i> La Vision Terrestre</span>
+                        <h3>Et la Science ?</h3>
+                        <p>Une réflexion sur la frontière entre la science moderne, qui observe la matière, et la présence des Archanges, qui relèvent de la théologie, de la culture et de l'expérience du cœur.</p>
+                    </div>
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-feather-alt"></i> Poésie Céleste</span>
+                        <h3>Textes Inspirés</h3>
+                        <p>Une collection de messages puissants : <em>L'armure naturelle, Dis Saint Michel, Ange du soir, Je pleure et alors...</em> Des mots pour comprendre notre solitude et notre puissance stellaire.</p>
+                    </div>
+                    <div class="card">
+                        <span class="planet-tag"><i class="fas fa-church"></i> Message Divin</span>
+                        <h3>Ne me cherchez pas...</h3>
+                        <p>"Ne me cherchez pas dans vos grandeurs, car je suis en chaque graine." Un appel à vivre sa foi dans la nature et dans l'instant, loin du matérialisme et de l'ego spirituel.</p>
+                    </div>
+                </div>
+
+                <a href="https://www.coollibri.com/bibliotheque-en-ligne/eddy-boussetta/le-voyage-des-archanges_732159" target="_blank" class="btn-cyber">Acquérir le livre complet</a>
+            </div>
+        </div>
+
+        <div id="connexion" class="section">
+            <div class="glass-panel">
+                <h2 class="title">Méditation de Connexion</h2>
+                <p>Voici le protocole pour entrer en contact avec un archange, issu des enseignements du livre.</p>
+                <ol style="font-size: 1.1rem; line-height: 2; color: var(--star-glow); text-align: left; display: inline-block; max-width: 800px; padding-left: 20px;">
+                    <li>Trouvez un endroit calme et tranquille où méditer sans être dérangé.</li>
+                    <li>Asseyez-vous avec le dos droit, mains sur les genoux, paumes vers le haut.</li>
+                    <li>Respirez profondément, laissez votre souffle devenir calme.</li>
+                    <li>Visualisez une lumière blanche brillante descendre du ciel et vous envelopper.</li>
+                    <li>Imaginez-vous debout devant un magnifique portail doré, l'entrée du royaume.</li>
+                    <li>Ouvrez le portail, entrez, et laissez-vous guider par votre intuition.</li>
+                    <li>Demandez intérieurement à rencontrer l'archange de votre choix.</li>
+                    <li>Restez réceptif aux messages, puis remerciez l'archange avant de revenir à vous.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="oracle" class="section">
+            <div class="glass-panel" id="oracle-intro">
+                <h2 class="title">L'Oracle du Voyage des Archanges</h2>
+                <p>Répondez à ces 25 questions métaphysiques avec sincérité. Le système identifiera la résonance de votre âme pour vous révéler votre Archange protecteur et vous guider sur votre chemin.</p>
+                <p style="color: var(--neon-gold); font-size: 0.9rem;">(N'oubliez pas d'activer l'audio en bas à droite pour entendre la voix)</p>
+                <button class="btn-cyber" onclick="startOracle()">Démarrer l'Analyse Céleste</button>
+            </div>
+
+            <div class="glass-panel" id="oracle-quiz" style="display: none; width: 100%;">
+                <h3 class="cyber-font" style="color: var(--neon-gold); text-align: center; width: 100%;" id="q-counter">Question 1 / 25</h3>
+                <div class="progress-container"><div class="progress-bar" id="q-progress"></div></div>
+                <h2 style="text-align: center; margin-bottom: 40px; font-size: 1.5rem; width: 100%;" id="q-text">Chargement...</h2>
+                <div id="q-options" style="width: 100%; max-width: 600px; margin: 0 auto;"></div>
+            </div>
+
+            <div class="glass-panel" id="oracle-result" style="display: none;">
+                <h2 class="title" style="color: var(--neon-gold);">Votre Parchemin des Étoiles</h2>
+                <p id="r-intro"></p>
+                
+                <div class="result-grid">
+                    <div class="result-box"><h4><i class="fas fa-route"></i> Votre Chemin</h4><p id="r-chemin"></p></div>
+                    <div class="result-box"><h4><i class="fas fa-heart"></i> Amour</h4><p id="r-amour"></p></div>
+                    <div class="result-box"><h4><i class="fas fa-briefcase"></i> Vocation</h4><p id="r-travail"></p></div>
+                    <div class="result-box"><h4><i class="fas fa-shield-alt"></i> Vos Forces</h4><p id="r-fort"></p></div>
+                    <div class="result-box"><h4><i class="fas fa-hammer"></i> L'Ombre à Travailler</h4><p id="r-faible"></p></div>
+                    <div class="result-box"><h4><i class="fas fa-star"></i> Sagesse Céleste</h4><p id="r-sagesse"></p></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. Gestion des Sections ---
+        function showSection(id, element) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(element) element.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // --- 2. Gestion de la Musique ---
+        const bgMusic = document.getElementById("bgMusic");
+        const playIcon = document.getElementById("playIcon");
+        const audioBtn = document.getElementById("audioBtn");
+        const audioText = document.getElementById("audioText");
+        let audioEnabled = false;
+
+        function toggleAudio() {
+            if (bgMusic.paused) {
+                bgMusic.volume = 0.4;
+                bgMusic.play();
+                playIcon.classList.replace("fa-play", "fa-pause");
+                audioBtn.classList.add("playing");
+                audioText.innerText = "CONNEXION ÉTABLIE";
+                audioEnabled = true;
+                
+                speakVoice("Connexion aux dimensions de Gaïa établie.");
+            } else {
+                bgMusic.pause();
+                playIcon.classList.replace("fa-pause", "fa-play");
+                audioBtn.classList.remove("playing");
+                audioText.innerText = "ACTIVER LA CONNEXION (MUSIQUE & VOIX)";
+                audioEnabled = false;
+            }
+        }
+
+        // --- 3. Voix de Synthèse Masculine (Normale) ---
+        function speakVoice(text) {
+            if (!audioEnabled) return;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.95; // Rythme naturel et posé
+                utterance.pitch = 1.0; // Voix normale (fini l'effet très grave/robotique)
+                
+                const voices = window.speechSynthesis.getVoices();
+                const maleVoice = voices.find(v => v.name.toLowerCase().includes('thomas') || v.name.toLowerCase().includes('paul') || v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('homme'));
+                if(maleVoice) utterance.voice = maleVoice;
+
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- 4. Oracle (25 Questions) ---
+        const questions = [
+            { q: "Face à une injustice, quelle est votre réaction ?", a: [{t: "Protéger et agir", arch: "Michel"}, {t: "Comprendre et soigner", arch: "Raphael"}, {t: "Exprimer la vérité", arch: "Gabriel"}, {t: "Rétablir l'équilibre", arch: "Uriel"}] },
+            { q: "Quelle forme d'art vous touche l'âme ?", a: [{t: "Le chant et la musique", arch: "Sandalphon"}, {t: "La poésie et les mots", arch: "Gabriel"}, {t: "L'architecture sacrée", arch: "Metatron"}, {t: "Les paysages naturels", arch: "Raphael"}] },
+            { q: "Qu'est-ce que l'amour pour vous ?", a: [{t: "Une force protectrice", arch: "Michel"}, {t: "Un miroir de l'âme sans jugement", arch: "Chamuel"}, {t: "Une miséricorde absolue", arch: "Jeremiel"}, {t: "Une énergie créatrice de mondes", arch: "Metatron"}] },
+            { q: "Où préférez-vous vous ressourcer ?", a: [{t: "Dans une forêt", arch: "Raphael"}, {t: "Dans un silence total", arch: "Chamuel"}, {t: "Sous les étoiles", arch: "Metatron"}, {t: "Près d'une cascade", arch: "Jophiel"}] },
+            { q: "Quelle est votre plus grande quête ?", a: [{t: "Comprendre l'univers", arch: "Raziel"}, {t: "Atteindre la paix intérieure", arch: "Uriel"}, {t: "Trouver la beauté cachée", arch: "Jophiel"}, {t: "Aider mon prochain", arch: "Raphael"}] },
+            { q: "Que voyez-vous dans un miroir ?", a: [{t: "Le reflet du divin", arch: "Chamuel"}, {t: "Une illusion terrestre", arch: "Metatron"}, {t: "Un guerrier fatigué mais debout", arch: "Michel"}, {t: "Une lumière intérieure", arch: "Jophiel"}] },
+            { q: "Si on vous confie un secret :", a: [{t: "Je le garde comme un trésor", arch: "Raziel"}, {t: "Je l'analyse avec compassion", arch: "Jeremiel"}, {t: "J'en fais un enseignement", arch: "Gabriel"}, {t: "Je l'oublie pour avancer", arch: "Chamuel"}] },
+            { q: "Comment prenez-vous une décision ?", a: [{t: "Avec fermeté et action", arch: "Michel"}, {t: "En écoutant ma mélodie intérieure", arch: "Sandalphon"}, {t: "En cherchant le pardon", arch: "Uriel"}, {t: "En observant les signes", arch: "Metatron"}] },
+            { q: "Quel élément résonne en vous ?", a: [{t: "Le Feu (Action/Force)", arch: "Uriel"}, {t: "L'Air (Esprit/Mots)", arch: "Gabriel"}, {t: "L'Eau (Soins/Émotions)", arch: "Raphael"}, {t: "L'Éther (Univers/Magie)", arch: "Metatron"}] },
+            { q: "Comment aidez-vous un ami ?", a: [{t: "Par ma présence silencieuse", arch: "Jeremiel"}, {t: "Par des conseils profonds", arch: "Raziel"}, {t: "En le défendant physiquement", arch: "Michel"}, {t: "En lui montrant ses qualités", arch: "Jophiel"}] },
+            { q: "Quel défaut tolérez-vous le moins ?", a: [{t: "La lâcheté", arch: "Michel"}, {t: "Le mensonge", arch: "Gabriel"}, {t: "L'arrogance", arch: "Chamuel"}, {t: "La destruction de la nature", arch: "Raphael"}] },
+            { q: "Que représente le 'temps' ?", a: [{t: "Une structure modulable", arch: "Metatron"}, {t: "Un espace de guérison", arch: "Uriel"}, {t: "Un rythme, un tempo musical", arch: "Sandalphon"}, {t: "Un grand mystère à percer", arch: "Raziel"}] },
+            { q: "Face à la colère de quelqu'un :", a: [{t: "Je reste dans la vacuité (neutralité)", arch: "Jeremiel"}, {t: "Je tranche le conflit", arch: "Michel"}, {t: "J'apaise avec des mots justes", arch: "Gabriel"}, {t: "Je vois sa douleur cachée", arch: "Raphael"}] },
+            { q: "Qu'est-ce qui vous fait pleurer ?", a: [{t: "Une musique sublime", arch: "Sandalphon"}, {t: "Un acte de pure miséricorde", arch: "Chamuel"}, {t: "Une vérité révélée", arch: "Raziel"}, {t: "La guérison d'un proche", arch: "Raphael"}] },
+            { q: "Quelle phrase vous correspond ?", a: [{t: "Je structure l'avenir", arch: "Metatron"}, {t: "J'illumine l'instant présent", arch: "Jophiel"}, {t: "J'apaise les mémoires karmiques", arch: "Uriel"}, {t: "J'accepte et j'observe", arch: "Jeremiel"}] },
+            { q: "Quelle couleur vous attire ?", a: [{t: "Bleu nuit", arch: "Michel"}, {t: "Vert émeraude", arch: "Raphael"}, {t: "Rouge Rubis", arch: "Uriel"}, {t: "Blanc pur / Ivoire", arch: "Chamuel"}] },
+            { q: "Votre rapport à la spiritualité :", a: [{t: "Vibrations et prières", arch: "Sandalphon"}, {t: "Étude et savoir des secrets", arch: "Raziel"}, {t: "Silence et compassion", arch: "Jeremiel"}, {t: "Combat contre l'ombre", arch: "Michel"}] },
+            { q: "Que faites-vous seul ?", a: [{t: "J'invente ou je crée", arch: "Metatron"}, {t: "Je médite sur moi-même", arch: "Jophiel"}, {t: "J'écris ou je peins", arch: "Gabriel"}, {t: "Je marche dans la nature", arch: "Raphael"}] },
+            { q: "Face à la douleur :", a: [{t: "Je cherche à la soigner", arch: "Raphael"}, {t: "Je l'accepte comme épreuve", arch: "Uriel"}, {t: "J'envoie de l'amour", arch: "Chamuel"}, {t: "Je garde espoir avec la musique", arch: "Sandalphon"}] },
+            { q: "Quel don souhaiteriez-vous ?", a: [{t: "Connaître les lois divines", arch: "Raziel"}, {t: "Guérir avec les mains", arch: "Raphael"}, {t: "Voir la vraie nature de l'âme", arch: "Chamuel"}, {t: "Exaucer les vœux des autres", arch: "Sandalphon"}] },
+            { q: "La vertu que vous estimez le plus :", a: [{t: "La Loyauté", arch: "Michel"}, {t: "La Compassion", arch: "Jeremiel"}, {t: "La Vérité", arch: "Gabriel"}, {t: "L'Ordre de l'univers", arch: "Metatron"}] },
+            { q: "Votre plus grand défi intérieur :", a: [{t: "M'aimer moi-même", arch: "Jophiel"}, {t: "Pardonner le passé", arch: "Uriel"}, {t: "Canaliser mes idées", arch: "Metatron"}, {t: "Ne pas absorber le mal des autres", arch: "Raphael"}] },
+            { q: "Si vous étiez guide, vous diriez :", a: [{t: "N'aie aucune peur", arch: "Michel"}, {t: "Écoute ton cœur", arch: "Chamuel"}, {t: "Cherche à comprendre", arch: "Raziel"}, {t: "Ose exprimer qui tu es", arch: "Gabriel"}] },
+            { q: "Un animal qui vous inspire :", a: [{t: "Le Lion ou l'Aigle", arch: "Michel"}, {t: "Le Phénix", arch: "Metatron"}, {t: "La Colombe", arch: "Sandalphon"}, {t: "Le Cerf", arch: "Raphael"}] },
+            { q: "Que cherchez-vous aujourd'hui ?", a: [{t: "Ma mission de vie", arch: "Gabriel"}, {t: "La guérison", arch: "Raphael"}, {t: "La beauté du monde", arch: "Jophiel"}, {t: "La grâce de l'instant", arch: "Jeremiel"}] }
+        ];
+
+        const archData = {
+            "Michel": { nom: "Saint Michel", planete: "Lumina", force: "Justice & Courage", desc: "Vous êtes le guerrier de la lumière. Vous tranchez les liens toxiques et ramenez l'équilibre de la sagesse.", amour: "Vous protégez ardemment ceux que vous aimez. Laissez aussi l'autre respirer sans vouloir toujours le sauver.", travail: "Défense, justice, responsabilités sociales. Vous devez être dans l'action juste.", fort: "Une loyauté inébranlable et un courage absolu.", faible: "Un jugement parfois trop sévère. Apprenez à baisser les armes.", sagesse: "La vraie force réside dans la paix intérieure, pas dans le combat perpétuel." },
+            "Raphael": { nom: "Saint Raphaël", planete: "Angelus", force: "Guérison & Nature", desc: "Vous cherchez à ramener la pureté cristalline dans ce monde blessé.", amour: "Vous ressentez les maux de l'autre de manière viscérale. Ne vous oubliez pas.", travail: "Soins, thérapies, écologie, nature.", fort: "Une douceur qui répare les âmes brisées.", faible: "Absorber la douleur et les énergies négatives des autres.", sagesse: "Vous devez vous guérir en premier pour pouvoir aider le reste du monde." },
+            "Gabriel": { nom: "Saint Gabriel", planete: "Elipsa", force: "Vérité & Art", desc: "Ambassadeur de l'art, vous faites vibrer les esprits par la communication et révélez les mystères.", amour: "Une connexion intellectuelle est vitale pour vous. Les mots sont votre langage d'amour.", travail: "Art, écriture, journalisme, enseignement.", fort: "Une inspiration débordante et une capacité à éveiller les consciences.", faible: "La dispersion et l'anxiété de ne pas être compris.", sagesse: "Le silence est parfois le plus grand des messagers." },
+            "Sandalphon": { nom: "Sandalphon", planete: "La Planète Bleue", force: "Musique & Vœux", desc: "Vous êtes le pont entre la Terre et le Ciel par les vibrations et la mélodie.", amour: "Vous fuyez les conflits, cherchant une symphonie à deux.", travail: "Musique, harmonisation de lieux, thérapies vibratoires.", fort: "Élever les fréquences d'une pièce par votre simple présence.", faible: "Fuir la réalité quand elle est trop discordante ou violente.", sagesse: "La dissonance fait aussi partie de la beauté de la vie." },
+            "Jophiel": { nom: "Jophiel", planete: "Ora", force: "Beauté Divine", desc: "Vous révélez la pureté et la beauté cachée dans chaque être.", amour: "Vous aimez l'âme avant le corps matériel.", travail: "Création, design, accompagnement positif et valorisation de l'humain.", fort: "Un optimisme radieux qui éclaire l'obscurité.", faible: "Refuser de voir l'ombre, frôlant parfois la naïveté.", sagesse: "L'ombre est nécessaire pour que la lumière puisse briller." },
+            "Chamuel": { nom: "Chamuel", planete: "Mirroring", force: "Amour Inconditionnel", desc: "Vous voyez au-delà du physique sur la planète miroir. Vous ne jugez pas.", amour: "Vos relations sont des lieux de rédemption et de pardon absolu.", travail: "Médiation, diplomatie, psychologie et accompagnement spirituel.", fort: "Un pardon exceptionnel et une grande douceur.", faible: "Se perdre dans l'amour de l'autre et s'oublier.", sagesse: "Aimez le reflet de Dieu qui est aussi en vous-même." },
+            "Metatron": { nom: "Métatron", planete: "Amoria", force: "Création & Structure", desc: "Vous détenez les lois de la géométrie sacrée. Vous bâtissez l'avenir et structurez le monde.", amour: "Vous construisez des bases solides pour des projets de vie communs.", travail: "Ingénierie, architecture, informatique, gestion.", fort: "Une vision globale et constructrice hors du commun.", faible: "Le besoin de tout contrôler et un perfectionnisme épuisant.", sagesse: "Laissez place au chaos, il enfante les étoiles." },
+            "Uriel": { nom: "Uriel", planete: "Enigma", force: "Sagesse & Pardon", desc: "Vous comprenez le karma et transmutez la colère en lumière.", amour: "Vos relations sont profondes et souvent karmiques.", travail: "Recherche profonde, thérapie régressive, philosophie.", fort: "Une résilience immense face aux pires épreuves.", faible: "Ruminer le passé et s'accrocher à l'injustice.", sagesse: "Pardonner vous libère de vos propres chaînes, pas de celles de votre bourreau." },
+            "Jeremiel": { nom: "Jérémiel", planete: "Esterel", force: "Miséricorde & Équanimité", desc: "Vous accueillez la détresse avec une paix déconcertante et un non-jugement total.", amour: "Vous êtes un havre de paix absolu pour votre partenaire.", travail: "Aide humanitaire, écoute, accompagnement en fin de vie.", fort: "Une présence qui neutralise instantanément la haine.", faible: "Un détachement parfois perçu comme de la froideur ou de l'indifférence.", sagesse: "La présence silencieuse est la plus grande des actions." },
+            "Raziel": { nom: "Raziel", planete: "Secret", force: "Mystères de l'Univers", desc: "Vous gardez les secrets cosmiques. Votre intuition est puissante et vous comprenez l'invisible.", amour: "Vous attirez par votre profondeur mystérieuse.", travail: "Science de pointe, ésotérisme, astrophysique, symbolisme.", fort: "Une intuition pure et une capacité à lire entre les lignes.", faible: "S'isoler dans son propre intellect et s'éloigner des autres.", sagesse: "Le grand secret de Dieu est l'amour, accessible au plus simple des mortels." }
+        };
+
+        let currentQ = 0;
+        let scores = { "Michel":0, "Raphael":0, "Gabriel":0, "Sandalphon":0, "Jophiel":0, "Chamuel":0, "Metatron":0, "Uriel":0, "Jeremiel":0, "Raziel":0 };
+
+        function startOracle() {
+            if(!audioEnabled) {
+                alert("Veuillez d'abord cliquer sur le bouton 'ACTIVER LA CONNEXION' en bas à droite pour profiter de la musique et de la voix.");
+                return;
+            }
+
+            document.getElementById("oracle-intro").style.display = "none";
+            document.getElementById("oracle-quiz").style.display = "block";
+            
+            speakVoice("Je lance l'Oracle. Détendez votre esprit et laissez votre cœur répondre à ces vingt cinq questions.");
+            
+            currentQ = 0;
+            for(let key in scores) scores[key] = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+
+            document.getElementById("q-counter").innerText = `Analyse en cours : Question ${currentQ + 1} / 25`;
+            document.getElementById("q-progress").style.width = `${((currentQ) / 25) * 100}%`;
+            document.getElementById("q-text").innerText = questions[currentQ].q;
+            
+            let html = "";
+            let opts = questions[currentQ].a.sort(() => Math.random() - 0.5); // Mélange des réponses
+            
+            opts.forEach(opt => {
+                html += `<button class="btn-option" onclick="answer('${opt.arch}')">${opt.t}</button>`;
+            });
+            document.getElementById("q-options").innerHTML = html;
+        }
+
+        function answer(archName) {
+            scores[archName]++;
+            currentQ++;
+            renderQuestion();
+        }
+
+        function showResult() {
+            document.getElementById("oracle-quiz").style.display = "none";
+            document.getElementById("oracle-result").style.display = "block";
+            
+            let maxArch = "Michel";
+            let maxVal = -1;
+            for(let key in scores) {
+                if(scores[key] > maxVal) { maxVal = scores[key]; maxArch = key; }
+            }
+
+            const data = archData[maxArch];
+
+            document.getElementById("r-intro").innerHTML = `L'Oracle a parlé. Votre essence stellaire vibre à la fréquence de l'<strong>Archange ${data.nom}</strong>.<br><br>${data.desc}`;
+            document.getElementById("r-chemin").innerText = `Lié à la planète ${data.planete}, votre chemin exige la maîtrise de cette force : ${data.force}.`;
+            document.getElementById("r-amour").innerText = data.amour;
+            document.getElementById("r-travail").innerText = data.travail;
+            document.getElementById("r-fort").innerText = data.fort;
+            document.getElementById("r-faible").innerText = data.faible;
+            document.getElementById("r-sagesse").innerText = data.sagesse;
+
+            speakVoice(`Analyse terminée. Votre âme résonne avec l'Archange ${data.nom}. Votre plus grande force est ${data.force}. Écoutez la sagesse de votre cœur pour accomplir votre destin.`);
+        }
+    </script>
+</body>
+</html>
